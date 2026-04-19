@@ -12,7 +12,7 @@ namespace WrestleTrack
         }
         private void ScheduleDaily8PMNotification() // local notification method
         {
-            DateTime notifyTime = DateTime.Today.AddHours(14).AddMinutes(18);
+            DateTime notifyTime = DateTime.Today.AddHours(20);
             if (DateTime.Now >= notifyTime)
             {
                 notifyTime = notifyTime.AddDays(1);

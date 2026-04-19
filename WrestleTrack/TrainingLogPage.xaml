@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WrestleTrack.TrainingLogPage"
+             Title="Training Log" 
+             BackgroundColor="#F5F5F5" >
+    <ScrollView>
+        <VerticalStackLayout Padding="15,10" Spacing="8">
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF"> <!-- frame to input training -->
+                <VerticalStackLayout Spacing="5" >
+                    <Label Text="Date" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <DatePicker x:Name="TrainingDatePicker"/> <!-- date picker for validation and standardization -->
+                    <Label Text="Wrestling Practice (hours)" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="PracticeEntry" Keyboard="Numeric" Placeholder="ex. 1.25" />
+                    <Label Text="Extra Cardio Outside Practice (minutes)" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="CardioEntry" Keyboard="Numeric" Placeholder="ex. 15.0" />
+                    <Label Text="Extra Strength Training Outside Practice (minutes)" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="StrengthEntry" Keyboard="Numeric" Placeholder="ex. 45" />
+                    <Label Text="Extra Mental Training Outside Practice (minutes)" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="MentalEntry" Keyboard="Numeric" Placeholder="ex. 10.0" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Nutrition Goal Reached" FontSize="12" TextColor="Gray" Margin="0,4,0,-2" /> 
+                        <CheckBox x:Name="NutritionCheckBox" HorizontalOptions="Start"/> <!-- nutrition goal obtained checkbox -->
+                    </HorizontalStackLayout>
+                    <Label Text="Notes" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Editor x:Name="NotesEditor" HeightRequest="100" Placeholder="Practice notes, areas of growth, etc..." />
+                    <Button Text="Save Training" HeightRequest="50" Margin="0,12,0,0" BackgroundColor="#6A0DAD" TextColor="White" CornerRadius="10" Clicked="OnSaveTrainingClicked"/> <!-- save the training -->
+                    <Button Text="View Training Tip" HeightRequest="45" Margin="0,8,0,0" BackgroundColor="#6A0DAD" TextColor="White" CornerRadius="10" Clicked="OnTrainingTipClicked" /> <!-- view training tip -->
+                </VerticalStackLayout>
+            </Frame>
+            <Label Text="Training History" FontAttributes="Bold" FontSize="16" TextColor="#4B3F72" Margin="0,6,0,0" /> <!-- training history -->
+            <CollectionView x:Name="TrainingHistoryView" SelectionMode="Single" SelectionChanged="OnTrainingSelected" > 
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    
+<!-- ************************************************************************************************************************************************************* -->
+                                    <SwipeItem Text="Delete" BackgroundColor="Red" Invoked="OnDeleteTraining" /> <!-- delete training. Later add edit button -->
+<!-- ************************************************************************************************************************************************************* -->
+                                    
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Frame Margin="0,5">
+                                <VerticalStackLayout Spacing="2" > <!-- past training logs display -->
+                                    <Label Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Summary}" FontSize="12" TextColor="Gray" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

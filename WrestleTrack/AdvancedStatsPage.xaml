@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WrestleTrack.AdvancedStatsPage"
+             Title="Advanced Stats"
+             BackgroundColor="#F5F5F5" >
+    <ScrollView>
+        <VerticalStackLayout Padding="15,10" Spacing="8">
+            <HorizontalStackLayout Spacing="10" Margin="0,0,0,4" > <!-- season or career toggles -->
+                <Button x:Name="SeasonStatsButton" Text="Season" Clicked="OnSeasonStatsClicked" BackgroundColor="#6A0DAD" TextColor="Black" CornerRadius="10" />
+                <Button x:Name="CareerStatsButton" Text="Career" Clicked="OnCareerStatsClicked" BackgroundColor="LightGray" TextColor="Black" CornerRadius="10" />
+            </HorizontalStackLayout>
+            <Label x:Name="StatsViewLabel" Text="Viewing: Season Stats" FontSize="12" TextColor="Gray" HorizontalOptions="Center" Margin="0,0,0,4" /> <!-- toggle indicator -->
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- match stats section -->
+                <VerticalStackLayout Spacing="6" >
+                    <Label Text="Match Wins Breakdown" FontSize="14" TextColor="#6A0DAD" FontAttributes="Bold" />
+                    <Label x:Name="TeamPointsLabel" Text="Team Points: 0" />
+                    <Label x:Name="PinsLabel" Text="Pins: 0" />
+                    <Label x:Name="ForfeitsLabel" Text="Forfeits: 0" />
+                    <Label x:Name="TechFallsLabel" Text="Technical Falls: 0" />
+                    <Label x:Name="MajorDecisionsLabel" Text="Major Decisions: 0" />
+                    <Label x:Name="DecisionsLabel" Text="Decisions: 0" />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- skills breadown stats -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Skill Totals" FontSize="14" TextColor="#6A0DAD" FontAttributes="Bold" />
+                    <Label x:Name="TakedownsLabel" Text="Takedowns: 0" />
+                    <Label x:Name="EscapesLabel" Text="Escapes: 0" />
+                    <Label x:Name="RidingTimeLabel" Text="Riding Time (sec): 0" />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- averages statistics -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Averages" FontSize="14" TextColor="#6A0DAD" FontAttributes="Bold" />
+                    <Label x:Name="AverageTakedownsLabel" Text="Avg Takedowns per Match: 0.0" />
+                    <Label x:Name="AverageEscapesLabel" Text="Avg Escapes per Match: 0.0" />
+                    <Label x:Name="AverageRideTimeLabel" Text="Avg Riding Time per Match (sec): 0.0" />
+                    <Label x:Name="AverageTeamPointsLabel" Text="Avg Team Points per Match: 0.0" />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- match performance stats -->
+                <VerticalStackLayout Spacing="6" >
+                    <Label Text="Performance Details" FontSize="14" TextColor="#6A0DAD" FontAttributes="Bold" />
+                    <Label x:Name="TotalMatchesLabel" Text="Total Matches: 0" />
+                    <Label x:Name="RecordLabel" Text="Record: 0-0-0" />
+                    <Label x:Name="WinRateLabel" Text="Win Rate: 0.0%" />
+                    <Label x:Name="BonusWinRateLabel" Text="Bonus Win Rate: 0.0%" />
+                    <Label x:Name="ImprovedMatchesLabel" Text="Improved Matches: 0" />
+                    <Label x:Name="ChampionshipMatchesLabel" Text="Championship Matches: 0" />
+                    <Label x:Name="StateNationalMatchesLabel" Text="State/National Matches: 0" />
+                    <Label x:Name="PressureMatchesLabel" Text="Pressure Matches: 0" />
+                    <Label x:Name="PinRateLabel" Text="Pin Rate: 0.0%" />
+                    <Label x:Name="BestWinLabel" Text="Best Win: N/A" />
+                    <Label x:Name="QualityWinCountsLabel" Text="Quality Wins: None" />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- training statistics -->
+                <VerticalStackLayout Spacing="6" >
+                    <Label Text="Training and Consistency" FontSize="14" TextColor="#6A0DAD" FontAttributes="Bold" />
+                    <Label x:Name="PracticeHoursLabel" Text="Practice Hours: 0" />
+                    <Label x:Name="ExtraCardioLabel" Text="Extra Cardio (min): 0" />
+                    <Label x:Name="ExtraStrengthLabel" Text="Extra Strength (min): 0" />
+                    <Label x:Name="MentalTrainingLabel" Text="Mental Training (min): 0" />
+                    <Label x:Name="GoalReviewsLabel" Text="Goal Reviews: 0" />
+                    <Label x:Name="NutritionPercentLabel" Text="Nutrition Success Rate: 0%" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

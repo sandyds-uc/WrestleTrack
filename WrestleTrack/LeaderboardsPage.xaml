@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WrestleTrack.LeaderboardsPage"
+             Title="Leaderboards" 
+             BackgroundColor="#F5F5F5" >
+    <ScrollView>
+        <VerticalStackLayout Padding="15,10" Spacing="8">
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- frame for overall scores and views -->
+                <VerticalStackLayout Spacing="6" >
+                    <!-- overall scores -->
+                    <Label x:Name="WeeklyScoreLabel" Text="Weekly Score: 0.00" FontAttributes="Bold" FontSize="15" TextColor="#4B3F72" /> 
+                    <Label x:Name="LifetimeScoreLabel" Text="Lifetime Score: 0.00" FontAttributes="Bold" FontSize="15" TextColor="#4B3F72" />
+                    <Label x:Name="StreakLabel" Text="Current Streak: 0 days" FontAttributes="Bold" FontSize="15" TextColor="#4B3F72" />
+                    <Label x:Name="ActivityCountsLabel" Text="Weekly Logs: 0 | Weekly Matches: 0" FontSize="12" TextColor="Gray" /> <!-- practices, matches, & trophies overall -->
+                    <HorizontalStackLayout Spacing="10" Margin="0,8,0,4" HorizontalOptions="Center" > <!-- toggles for weekly, season, and lifetime views -->
+                        <Button x:Name="WeeklyButton" Text="Weekly" Clicked="OnWeeklyClicked" BackgroundColor="#6A0DAD" TextColor="Black" CornerRadius="10" HeightRequest="42" WidthRequest="92" />
+                        <Button x:Name="SeasonButton" Text="Season" Clicked="OnSeasonClicked" BackgroundColor="LightGray" TextColor="Black" CornerRadius="10" HeightRequest="42" WidthRequest="92" />
+                        <Button x:Name="LifetimeButton" Text="Lifetime" Clicked="OnLifetimeClicked" BackgroundColor="LightGray" TextColor="Black" CornerRadius="10" HeightRequest="42" WidthRequest="92" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" >
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Work Ethic Leaderboard" FontAttributes="Bold" FontSize="16" /> <!-- work ethic leaderboard -->
+                    <CollectionView x:Name="WorkEthicLeaderboardView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="6" Margin="0,3" CornerRadius="8" BackgroundColor="#F9F6FF" BorderColor="#D6C8FF" >
+                                    <Label Text="{Binding DisplayText}" FontSize="13" TextColor="#333333" />
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- competition leaderboard -->
+                <VerticalStackLayout Spacing="6" >
+                    <Label Text="Competition Leaderboard" FontAttributes="Bold" FontSize="16" />
+                    <CollectionView x:Name="CompetitionLeaderboardView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="6" Margin="0,3" CornerRadius="8" BackgroundColor="#F9F6FF" BorderColor="#D6C8FF" >
+                                    <Label Text="{Binding DisplayText}" FontSize="13" TextColor="#333333" />
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+            
+<!-- ************************************************************************************************************************************ -->
+<!-- ************************ ADD OVERALL SCORE LEADERBOARD ************************************************************************************************************ -->
+<!-- ************************************************************************************************************************************ -->
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

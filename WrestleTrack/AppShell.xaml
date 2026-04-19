@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WrestleTrack"
+             x:Class="WrestleTrack.AppShell"
+             Title="AppShell" >
+    <TabBar> <!-- tab bar at the bottom of the app to navigate to different pages -->
+        <ShellContent Title="Home" ContentTemplate="{DataTemplate local:HomePage}" />
+        <ShellContent Title="Training" ContentTemplate="{DataTemplate local:TrainingLogPage}" />
+        <ShellContent Title="Matches" ContentTemplate="{DataTemplate local:MatchLogPage}" />
+        <ShellContent Title="Stats" ContentTemplate="{DataTemplate local:AdvancedStatsPage}" />
+        <ShellContent Title="Boards" ContentTemplate="{DataTemplate local:LeaderboardsPage}" />
+        <ShellContent Title="Accolades" ContentTemplate="{DataTemplate local:TrophiesPage}" />
+        <ShellContent Title="Goals" ContentTemplate="{DataTemplate local:GoalsPage}" />
+        <ShellContent Title="Profile" ContentTemplate="{DataTemplate local:AthleteProfilePage}" />
+    </TabBar>
+</Shell>

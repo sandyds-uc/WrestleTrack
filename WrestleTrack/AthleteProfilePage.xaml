@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WrestleTrack.AthleteProfilePage"
+             Title="Athlete Profile"
+             NavigationPage.HasNavigationBar="True"
+             BackgroundColor="#F5F5F5" >
+    <ScrollView>
+        <VerticalStackLayout Padding="15,10" Spacing="8">
+            <Frame Padding="12" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- main frame -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Basic Info" FontSize="14" FontAttributes="Bold" TextColor="#4B3F72" Margin="0,0,0,2" /> <!-- basic info -->
+                    <Label Text="Athlete Name" FontSize="12" TextColor="Gray" Margin="0,4,0,-8" />
+                    <Entry x:Name="NameEntry" Placeholder="John Doe" />
+                    <Label Text="Age" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/>
+                    <Entry x:Name="AgeEntry" Placeholder="18" Keyboard="Numeric" />
+                    <Label Text="Grade" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/>
+                    <Entry x:Name="GradeEntry" Placeholder="7th" />
+                    <Label Text="Current Weight" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/>
+                    <Entry x:Name="CurrentWeightEntry" Placeholder="110" Keyboard="Numeric" />
+                    <Label Text="Target Weight" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/>
+                    <Entry x:Name="TargetWeightClassEntry" Placeholder="106" />
+                    <BoxView HeightRequest="1" BackgroundColor="#CBB8FF" Margin="0,0,0,6" />
+                    <Label Text="Wrestling Info" FontSize="14" FontAttributes="Bold" TextColor="#4B3F72" Margin="0,12,0,2" /> <!-- more specific wrestler info -->
+                    <Label Text="Style Focus" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/>
+                    <Picker x:Name="StyleFocusPicker"> <!-- current improvement focus -->
+                        <Picker.Items>
+                            <x:String>Neutral</x:String>
+                            <x:String>Top</x:String>
+                            <x:String>Bottom</x:String>
+                            <x:String>Balanced</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Primary Attacks" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/> <!-- favorite attacks -->
+                    <Entry x:Name="PrimaryAttacksEditor" Placeholder="Primary Attacks (Double, Single, High-C...)" HeightRequest="45" />
+                    <Label Text="School / Team" FontSize="12" TextColor="Gray" Margin="0,4,0,-8"/>
+                    <Entry x:Name="SchoolTeamEntry" Placeholder="Akron Wrestling Club, Brown High School. etc..." />
+                    <Button Text="Save Profile" HeightRequest="50" Margin="0,12,0,0" Clicked="OnSaveProfileClicked" BackgroundColor="#6A0DAD" TextColor="White" CornerRadius="10" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

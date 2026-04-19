@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WrestleTrack.TrophiesPage"
+             Title="Accolades"
+             BackgroundColor="#F5F5F5" >
+    <ScrollView>
+        <VerticalStackLayout Padding="15,10" Spacing="8" >
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- add an accolade -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Add Award" FontSize="14" TextColor="#6A0DAD" FontAttributes="Bold" />
+                    <Label Text="Event Name" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="EventNameEntry" Placeholder="Wrestle City Open" />
+                    <Label Text="Placement" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Picker x:Name="PlacementPicker" > <!-- for validation of placement picker and standardization -->
+                        <Picker.Items>
+                            <x:String>1st Place</x:String>
+                            <x:String>2nd Place</x:String>
+                            <x:String>3rd Place</x:String>
+                            <x:String>4th Place</x:String>
+                            <x:String>5th Place</x:String>
+                            <x:String>6th Place</x:String>
+                            <x:String>7th Place</x:String>
+                            <x:String>8th Place</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Weight Class" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="WeightClassEntry" Placeholder="157 lbs" />
+                    <Label Text="Date" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <DatePicker x:Name="TrophyDatePicker" />
+                    <Label Text="Notes" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Editor x:Name="TrophyNotesEditor" HeightRequest="80" Placeholder="Optional notes..." />
+                    <Button Text="Save Accomplishment" HeightRequest="50" Margin="0,12,0,0" BackgroundColor="#6A0DAD" TextColor="White" CornerRadius="10" Clicked="OnSaveTrophyClicked" /> <!-- save the accolade -->
+                </VerticalStackLayout>
+            </Frame>
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- frame for past awards -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Accomplishments" FontSize="16" FontAttributes="Bold" />
+                    <CollectionView x:Name="TrophiesView" SelectionMode="Single" SelectionChanged="OnTrophySelected">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView>
+                                    <SwipeView.RightItems>
+                                        <SwipeItems>
+
+<!-- ************************************************************************************************************************************************************ -->
+                                            <SwipeItem Text="Delete" BackgroundColor="Red" Invoked="OnDeleteTrophy" /> <!-- delete button. ADD EDIT LATER -->
+<!-- ************************************************************************************************************************************************************ -->
+
+                                        </SwipeItems>
+                                    </SwipeView.RightItems>
+                                    <Frame Margin="0,5" >
+                                        <VerticalStackLayout Spacing="2" > <!-- award display -->
+                                            <Label Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Summary}" FontSize="12" TextColor="Gray" />
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label Text="Quality Wins" FontSize="16" FontAttributes="Bold" Margin="0,10,0,0" /> <!-- list quality wins under awards -->
+                    <VerticalStackLayout x:Name="QualityWinsLayout" BindableLayout.ItemsSource="{Binding}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Margin="0,5">
+                                    <VerticalStackLayout Spacing="2">
+                                        <VerticalStackLayout.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnQualityWinTapped" /> <!-- on tap view details of the win -->
+                                        </VerticalStackLayout.GestureRecognizers> <!-- display for past quality wins -->
+                                        <Label Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" FontAttributes="Bold" />
+                                        <Label Text="{Binding QualityWinSummary}" FontSize="12" TextColor="Gray" />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WrestleTrack.MatchLogPage"
+             Title="Match Log" 
+             BackgroundColor="#F5F5F5" >
+    <ScrollView>
+        <VerticalStackLayout Padding="15,10" Spacing="8">
+            <Frame Padding="10" CornerRadius="12" BackgroundColor="White" BorderColor="#D6C8FF" > <!-- main entry frame for matches -->
+                <VerticalStackLayout Spacing="5" >
+                    <Label Text="Date" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <DatePicker x:Name="MatchDatePicker"/> <!-- date picker to ensure its valid and standardized -->
+                    <Label Text="Opponent Name" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="OpponentNameEntry" Placeholder="John Doe" />
+                    <Label Text="Opponent Team" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="OpponentTeamEntry" Placeholder="Akron High School" />
+                    <Label Text="Result" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Picker x:Name="ResultPicker"> <!-- result picker for validation and standardization -->
+                        <Picker.Items>
+                            <x:String>Win</x:String>
+                            <x:String>Loss</x:String>
+                            <x:String>Tie</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Method" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Picker x:Name="MethodPicker"> <!-- method picker for validation and standardization -->
+                        <Picker.Items>
+                            <x:String>Decision</x:String>
+                            <x:String>Major Decision</x:String>
+                            <x:String>Technical Fall</x:String>
+                            <x:String>Fall</x:String>
+                            <x:String>Forfeit</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Match Type" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" /> <!-- match type picker for validation and standardization -->
+                    <Picker x:Name="MatchTypePicker" >
+                        <Picker.Items >
+                            <x:String>Dual</x:String>
+                            <x:String>Tournament</x:String>
+                            <x:String>Quarterfinal</x:String>
+                            <x:String>Semifinal</x:String>
+                            <x:String>Championship</x:String>
+                            <x:String>Placement Match</x:String>
+                            <x:String>Blood Round</x:String>
+                            <x:String>Sectional</x:String>
+                            <x:String>District</x:String>
+                            <x:String>Regional</x:String>
+                            <x:String>State</x:String>
+                            <x:String>National</x:String>
+                            <x:String>Other</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="Score" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="ScoreEntry" Keyboard="Text" Placeholder="10-3" />
+                    <Label Text="Improved" FontSize="12" TextColor="Gray" Margin="0,4,0,-2" />
+                    <CheckBox x:Name="ImprovedCheckBox" HorizontalOptions="Start" /> <!-- user identifies improvement which is correlated with success -->
+                    <Label Text="Quality Win" FontSize="12" TextColor="Gray" Margin="0,4,0,-2" />
+                    <CheckBox x:Name="QualityWinCheckBox" HorizontalOptions="Start" CheckedChanged="OnQualityWinCheckedChanged" />
+                    <Label Text="Quality Win Level" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Picker x:Name="QualityWinLevelPicker" IsEnabled="False" > <!-- quality win picker to ensure standardization and validation -->
+                        <Picker.Items>
+                            <x:String>State Qualifier</x:String>
+                            <x:String>State Placer</x:String>
+                            <x:String>State Champion</x:String>
+                            <x:String>NCAA Qualifier</x:String>
+                            <x:String>NCAA All-American</x:String>
+                            <x:String>NCAA Champion</x:String>
+                            <x:String>Olympian</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label Text="# of Takedowns" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="TakedownsEntry" Keyboard="Numeric" Placeholder="3" />
+                    <Label Text="# of Escapes" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="EscapesEntry" Keyboard="Numeric" Placeholder="1" />
+                    <Label Text="Estimated Riding Time (seconds)" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Entry x:Name="RidingTimeEntry" Keyboard="Numeric" Placeholder="30" />
+                    <Label Text="What did I do well?" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Editor x:Name="DidWellEditor" HeightRequest="80" Placeholder="Positive takeaways" />
+                    <Label Text="What can I improve?" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Editor x:Name="ImproveNextEditor" HeightRequest="80" Placeholder="Have more fun" />
+                    <Label Text="Coach's Feedback" FontSize="12" TextColor="Gray" Margin="0,4,0,-6" />
+                    <Editor x:Name="CoachFeedbackEditor" HeightRequest="80" Placeholder="Keep elbows in" />
+                    <Button Text="Save Match" HeightRequest="50" Margin="0,12,0,0" BackgroundColor="#6A0DAD" TextColor="White" CornerRadius="10" Clicked="OnSaveMatchClicked" />
+                </VerticalStackLayout>
+            </Frame>
+            <Label Text="Match History" FontAttributes="Bold" FontSize="16" TextColor="#4B3F72" Margin="0,6,0,0" /> <!-- logs of past matches -->
+            <CollectionView x:Name="MatchHistoryView" SelectionMode="Single" SelectionChanged="OnMatchSelected" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    
+<!-- ********************************************************************************************************************************************************************* -->
+                                    <SwipeItem Text="Delete" BackgroundColor="Red" Invoked="OnDeleteMatch" /> <!-- delete matches. Should make an Edit Option later-->
+<!-- ********************************************************************************************************************************************************************* -->
+                                    
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Frame Margin="0,5" Padding="10" CornerRadius="10" BorderColor="#D6C8FF" >
+                                <Frame.Triggers> <!-- quality win frame for easy access to find logs -->
+                                    <DataTrigger TargetType="Frame" Binding="{Binding QualityWin}" Value="True">
+                                        <Setter Property="BorderColor" Value="Gold" />
+                                        <Setter Property="BackgroundColor" Value="#FFF8DC" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+                                <VerticalStackLayout Spacing="2" > <!-- records to display -->
+                                    <Label Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Summary}" FontSize="12" TextColor="Gray" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
